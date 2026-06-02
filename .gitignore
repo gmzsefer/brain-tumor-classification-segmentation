@@ -1,0 +1,11 @@
+# Data & model artifacts
+*.joblib
+*.keras
+*.h5
+*.csv
+processed_*/
+experiments_*/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
