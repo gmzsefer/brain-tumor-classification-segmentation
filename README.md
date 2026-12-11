@@ -52,21 +52,31 @@ ML Classifier (SVM / RF / LR)
 
 ---
 
-## Results (expected)
+## Results
 
-| Task | Metric | Score |
-|------|--------|-------|
-| Classification | Accuracy | ~92% |
-| Classification | F1-macro | ~90% |
-| Classification | AUC-OVR | ~0.98 |
-| Segmentation | Dice | ~0.85 |
-| Segmentation | IoU | ~0.76 |
+**Classification** (MobileNetV2 embeddings + SVM-RBF, selected by validation macro-F1).
+Split: 2,965 train / 636 validation / 636 test images.
+
+| Metric (test set, 636 images) | Score |
+|------|-------|
+| Accuracy | **94.2%** |
+| F1 (macro) | **0.934** |
+| AUC (one-vs-rest) | **0.992** |
+
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| No Tumor | 0.95 | 0.97 | 0.96 |
+| Glioma | 0.90 | 0.88 | 0.89 |
+| Meningioma | 0.92 | 0.91 | 0.91 |
+| Pituitary | 0.98 | 0.97 | 0.97 |
+
+**Segmentation** (EfficientNetB3 U-Net): the model, training and Dice/IoU evaluation code are in the notebook (Part 2 and Part 3), but the segmentation results have not been run in the saved version yet.
 
 ---
 
-## Key Improvements over baseline
+## Segmentation design
 
-- **Data matching**: regex + fuzzy matching (difflib) increases paired samples from ~1595 → ~3500+
+- **Data matching**: regex + fuzzy matching (difflib) to pair more images with their masks than exact name matching (1,595 pairs)
 - **Resolution**: 128×128 → 256×256 for segmentation
 - **Encoder**: scratch U-Net → EfficientNetB3 pretrained on ImageNet
 - **Training**: 2-phase (frozen encoder → fine-tune), ReduceLROnPlateau, EarlyStopping
